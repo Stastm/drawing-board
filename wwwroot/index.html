@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing Board</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="lobby">
+  <div class="hero">
+    <h1>Drawing Board</h1>
+    <p>One canvas for your whole team. Sketch ideas together, live, with no sign-up.</p>
+  </div>
+  <input id="nick" placeholder="Your nickname" maxlength="20">
+  <div class="row">
+    <input id="name" placeholder="New board name" maxlength="40">
+    <button id="create" class="primary">Create board</button>
+  </div>
+  <p id="empty" hidden>No boards yet. Name your first one and invite the team.</p>
+  <div id="boards"></div>
+</main>
+<section id="editor" hidden>
+  <header>
+    <button id="back">All boards</button>
+    <nav id="tools"></nav>
+    <input type="color" id="color" value="#1f2a44" title="Color">
+    <input type="range" id="size" min="1" max="20" value="3" title="Thickness">
+    <button id="undo" disabled>Undo</button>
+    <button id="redo" disabled>Redo</button>
+    <button id="export">Export JPEG</button>
+    <button id="share" class="primary">Copy invite link</button>
+  </header>
+  <canvas id="canvas"></canvas>
+  <p id="hint">Pick a tool and start drawing. Scroll to move, Ctrl + scroll to zoom.</p>
+  <p id="toast" role="status" hidden></p>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
